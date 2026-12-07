@@ -12259,7 +12259,7 @@
         "deprecated": false
       }
     },
-    "/campaigns?couponCode={couponCode}": {
+    "/campaigns": {
       "get": {
         "summary": "List campaigns",
         "description": "This endpoint lets you list all your campaign details based on a coupon code.",

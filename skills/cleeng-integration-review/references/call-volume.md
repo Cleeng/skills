@@ -66,7 +66,7 @@ rg -n -e 'email=' -e "email['\"]?\s*:" <server>
 **Fix.**
 
 ```js
-await core.get("/3.1/customers", { params: { email, limit: 1 } }); // the HTTP client encodes params
+await core.get("/3.1/customers", { params: { email, offset: 0, limit: 1 } }); // the HTTP client encodes params
 ```
 
 

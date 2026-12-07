@@ -91,7 +91,7 @@ Endpoints the rules refer to most:
 | Refresh | `POST /auths/refresh_token` (no JWT) | |
 | Register | `POST /customers` (no JWT) | `POST /3.1/customers` |
 | Customer | `GET`/`PATCH /customers/{customerId}` | `PATCH /3.1/customers/{customerId}` |
-| Find customer by email or external ID | | `GET /3.1/customers?email=<url-encoded>&limit=1`, `GET /3.1/customers?externalId=…` |
+| Find customer by email or external ID | | `GET /3.1/customers?email=<url-encoded>&offset=0&limit=1`, `GET /3.1/customers?externalId=…&offset=0&limit=1` |
 | Entitlement for one offer | `GET /entitlements/{offerId}` | `GET /3.1/entitlements/customer_id/{customerId}/offer_id/{offerId}` |
 | Entitlements for a customer | | `GET /3.1/entitlements?customerId=…` |
 | Subscriptions and passes | `GET /customers/{customerId}/subscriptions`, `GET /customers/{customerId}/passes` | `GET /3.1/subscriptions`, `GET /3.1/passes` |
@@ -101,7 +101,7 @@ Endpoints the rules refer to most:
 | Orders and payments | `POST /orders`, `/connectors/adyen/…`, `/connectors/paypal/v1/tokens` | `POST /3.1/orders` |
 | Password | `PATCH /customers/passwords` (set a new password) | `POST /3.1/customers/request_password_reset` (send the reset email) |
 
-The published definitions name only the sandbox server. Production paths are the same on the production host from the Hosts table; Core API 3.1 paths start with `/3.1/` on both hosts.
+The definitions name only the sandbox server. Production paths are the same on the production host from the Hosts table; Core API 3.1 paths start with `/3.1/` on both hosts.
 
 ## Webhooks
 

@@ -7,7 +7,7 @@ The JSON-RPC `customerToken` has no replacement. Client apps use the customer JW
 | JSON-RPC method | Replacement |
 |---|---|
 | `getAccessStatus` | Client: MediaStore `GET /entitlements/{offerId}`. Server: `GET /3.1/entitlements/customer_id/{customerId}/offer_id/{offerId}`. Gate on `accessGranted`. |
-| `getCustomer` | Client: MediaStore `GET /customers/{customerId}`. Server: `GET /3.1/customers` filtered by `email` or `externalId`. |
+| `getCustomer` | Client: MediaStore `GET /customers/{customerId}`. Server: `GET /3.1/customers` with `email` or `externalId`, `offset` and `limit`. |
 | `generateCustomerToken` | Server, after the identity provider signs the user in: MediaStore `POST /sso/auths` with the publisher token and `customerIP`. |
 | `generateCustomerTokenFromPassword` | MediaStore `POST /auths`. |
 | `extendTokenExpiration` | MediaStore `POST /auths/refresh_token` (see SESS-01). |
