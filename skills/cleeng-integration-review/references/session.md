@@ -180,17 +180,16 @@ Severity: Low.
 
 ```bash
 rg -n -i -e 'logout' -e 'signout' -e 'sign_out' -e 'log_out' <scope>
-rg -n -e 'refresh_tokens' -e 'cleeng\.logout' -e 'Auth\.logout' <scope>
+rg -n -e 'cleeng\.logout' -e 'Auth\.logout' <scope>
 ```
 
 **Judge.**
 
 - Confirmed: sign-out leaves `jwt` or `refreshToken` in storage.
 - Confirmed: the app uses hosted widgets or the MediaStore SDK and its sign-out does not call `window.cleeng.logout()` or `Auth.logout()`.
-- Likely: a "sign out of all devices" feature does not call `DELETE /refresh_tokens`.
 
 **Why.** A refresh token left on a shared device signs the next person in as the previous viewer for up to 100 days.
 
-**Fix.** Clear both tokens, call the widget or SDK logout, and call `DELETE /refresh_tokens` for sign-out on all devices.
+**Fix.** Clear both tokens and call the widget or SDK logout.
 
 **Source.** [Cleeng hosted widgets: global communication methods](https://developers.cleeng.com/docs/cleeng-hosted-widgets-global-communication-methods): "when a user logs out from your main application, you should also programmatically log them out from the Cleeng widgets."

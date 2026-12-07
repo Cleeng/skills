@@ -7,7 +7,7 @@ This repository publishes Cleeng agent skills. Read CONTRIBUTING.md before addin
 - `skills/<name>/SKILL.md`: one folder per skill. `<name>` starts with `cleeng-` and equals the frontmatter `name`.
 - `skills/<name>/references/`, `scripts/`, `assets/`: loaded or run on demand; link them from SKILL.md with paths relative to the skill folder.
 - `.claude-plugin/marketplace.json`: Claude Code marketplace. List every skill folder in `plugins[0].skills`.
-- `scripts/validate_skills.py`: repo rules. `tests/`: unit tests for skill scripts, with fixtures.
+- `scripts/validate_skills.py`: repo rules. `scripts/fetch_openapi.py`: rebuilds `skills/cleeng-integration-review/references/openapi/` from the API reference pages published on developers.cleeng.com; run it when Cleeng publishes API changes. `tests/`: unit tests for skill scripts, with fixtures.
 
 ## Checks
 

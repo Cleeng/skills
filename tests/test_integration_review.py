@@ -41,5 +41,22 @@ class IntegrationReviewTest(unittest.TestCase):
                 self.assertTrue(lines[item["line"] - 1].strip(), f"{where} is blank")
 
 
+class OpenApiIndexTest(unittest.TestCase):
+    def test_endpoint_index_line_ranges_point_at_operations(self):
+        openapi = REFERENCES / "openapi"
+        index = (openapi / "endpoints.md").read_text(encoding="utf-8")
+        for section in re.split(r"^## ", index, flags=re.M)[1:]:
+            filename = re.search(r"`references/openapi/([\w.-]+\.json)`", section).group(1)
+            text = (openapi / filename).read_text(encoding="utf-8")
+            lines = text.splitlines()
+            spec = json.loads(text)
+            rows = re.findall(r"^\| (\w+) \| `([^`]+)` \| .* \| (\d+)-(\d+) \| ", section, re.M)
+            self.assertEqual(len(rows), sum(len(ops) for ops in spec["paths"].values()), filename)
+            for method, path, first, last in rows:
+                operation = spec["paths"][path][method.lower()]
+                block = "\n".join(lines[int(first) - 1 : int(last)]).rstrip(",")
+                self.assertEqual(json.loads("{" + block + "}"), {method.lower(): operation}, f"{method} {path}")
+
+
 if __name__ == "__main__":
     unittest.main()
